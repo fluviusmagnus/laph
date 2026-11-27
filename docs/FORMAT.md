@@ -57,6 +57,7 @@
 4. 大小写、标点、括号照原样；原书的 `!`、`?`、`:` 不省略。
 5. 希腊文用 Unicode 并保留原重音：`παράδοξα`、`ροπή`。
 6. 页眉、页脚、页码、书名页眉（`Meißner, lat. Phraseologie.`）、校对标记（`*)` 之外的杂点）不进正文。
+6a. 常见缩写表（照印本，不展开）：`od.`（oder）、`ob.`（oder）、`u.`（und）、`Ggs.`（Gegensatz，Fraktur 排作 `Ggſ.`，长 s 归 `s`）、`sprichw.`（sprichwörtlich）、`Anm.`（Anmerkung）、`c. Inf.`/`c. Gen.`（cum Infinitivo/Genitivo）。
 7. 脚注正文进 `note` 列，不进 `la`/`de`；`la` 里只保留脚注**标记**本身（如 `cordi*)`）。
 8. 不做任何"顺手修复"：宁可留 `check`，也不猜。
 
