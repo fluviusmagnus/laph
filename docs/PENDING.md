@@ -16,6 +16,13 @@
 | 6 | `konzentriren / konzentrieren` | 待核 | `konzentriren` | 待核 |
 | 7 | 省略号点数（`ut . .` vs `ut . . .`，p193/p203、p204 两处） | 两处两点 | 三处三点 | 待核 |
 
+### 补充：p198 / p208（书页 172）两版差异
+
+| 行 | 字段 | 保留版 p198 | 另一版 p208 | 状态 |
+|---|---|---|---|---|
+| 14 | la | `(e vāgina)` | `(e vāgīna)` | 待核（对方称 2400 dpi 见 i 上横杠） |
+| 20 | de | `manövrieren` | `manöbrieren` | 待核（Fraktur v/b） |
+
 ## 二、正文中已标 `check` 的条目
 
 | 页 | 位置 | 疑点 |
