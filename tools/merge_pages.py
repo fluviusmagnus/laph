@@ -38,6 +38,7 @@ def main():
 
     problems = []
     merged = []
+    stripped_parens = 0
     index_rows = []
     next_id = 1
 
@@ -73,6 +74,9 @@ def main():
                 for tag in ("de", "la", "gr"):
                     if value.count(f"<{tag}>") != value.count(f"</{tag}>"):
                         problems.append(f"{path.name}:{lineno}: unbalanced <{tag}> in {col_name}")
+            if la.startswith("(") and de.endswith(")") and "(" not in de[:-1]:
+                la, de = la[1:].strip(), de[:-1].strip()
+                stripped_parens += 1
             if toc is not None and cls and cls not in toc:
                 problems.append(f"{path.name}:{lineno}: class {cls!r} not in toc.csv")
             seen_ids.append(rid)
@@ -105,6 +109,8 @@ def main():
         w.writerows(index_rows)
 
     print(f"pages: {len(index_rows)}  rows: {len(merged)}  -> {DE.relative_to(ROOT)}")
+    if stripped_parens:
+        print(f"cross-column parentheses stripped: {stripped_parens}")
     if problems:
         print(f"problems: {len(problems)}")
         for p in problems:
