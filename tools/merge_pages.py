@@ -68,6 +68,7 @@ def main():
     problems = []
     merged = []
     stripped_parens = 0
+    seen_la = []  # (page, [la...]) for duplicate detection
     index_rows = []
     next_id = 1
 
@@ -80,6 +81,23 @@ def main():
         if rows[0] != HEADER:
             problems.append(f"{path.name}: header is {rows[0]}")
         body = rows[1:]
+        la_list = [re.sub(r"\s+", " ", r[2]).strip() for r in body if len(r) == 6]
+        for prev_page, prev_la in seen_la:
+            if not la_list or not prev_la or abs(len(la_list) - len(prev_la)) > 2:
+                continue
+            same = sum(1 for a, b in zip(la_list, prev_la) if a == b)
+            if same >= 0.9 * max(len(la_list), len(prev_la)):
+                problems.append(
+                    f"{path.name}: duplicate of p{prev_page:03d} "
+                    f"({same}/{len(la_list)} identical la) — skipped"
+                )
+                dup = True
+                break
+        else:
+            dup = False
+        if dup:
+            continue
+        seen_la.append((page, la_list))
         seen_ids = []
         classes = []
         checks = 0
