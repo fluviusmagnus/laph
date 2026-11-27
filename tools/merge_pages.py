@@ -17,6 +17,25 @@ PAGEMAP = ROOT / "pagemap.csv"
 
 HEADER = ["id", "class", "la", "de", "note", "info"]
 INFO_VALUES = {"brace", "no-de", "xref", "page-brk", "check"}
+# German abbreviations that must carry <de> tags inside the la column
+DE_TOKENS = ("Ggs.", "sprichw.", "Vgl.")
+
+
+def wrap_german(text):
+    if not text or "<de>" in text and False:
+        return text
+    for tok in DE_TOKENS:
+        pattern = re.compile(r"(?<!<de>)" + re.escape(tok))
+        # only wrap if the token is not already between <de> and </de>
+        out, pos = [], 0
+        for m in pattern.finditer(text):
+            inside = text.rfind("<de>", 0, m.start()) > text.rfind("</de>", 0, m.start())
+            out.append(text[pos:m.start()])
+            out.append(tok if inside else f"<de>{tok}</de>")
+            pos = m.end()
+        out.append(text[pos:])
+        text = "".join(out)
+    return text
 
 
 def load_pagemap():
@@ -84,6 +103,7 @@ def main():
                 for tag in ("de", "la", "gr"):
                     if value.count(f"<{tag}>") != value.count(f"</{tag}>"):
                         problems.append(f"{path.name}:{lineno}: unbalanced <{tag}> in {col_name}")
+            la = wrap_german(la)
             if la.startswith("(") and de.endswith(")") and "(" not in de[:-1]:
                 la, de = la[1:].strip(), de[:-1].strip()
                 stripped_parens += 1
