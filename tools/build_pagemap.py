@@ -25,14 +25,16 @@ RESCANS = {48, 49, 108, 109, 160, 161, 174, 175, 182, 183, 216, 217, 220, 221}
 
 
 def main():
-    rows, skipped, book = [], 0, 0
+    rows, skipped, book, books = [], 0, 0, {}
     for p in range(FIRST, LAST + 1):
         if p in RESCANS:
             skipped += 1
             kind = f"rescan-of-{p - 2}"
+            book = books[p - 2]
         else:
             kind = "normal"
             book = p - 16 - skipped
+        books[p] = book
         rows.append([p, book, kind])
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, quoting=csv.QUOTE_ALL)
