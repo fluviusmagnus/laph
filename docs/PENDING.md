@@ -19,8 +19,11 @@
 2. `p198`/`p208` 的 `vāgīna`：`i` 上横杠两叶都有，但拉丁语通常作 `vāgīna`，需确认是否印本误标。
 3. `p055` 脚注 `exeroere` 为印本误植，按保真规则照录，未改成 `exercere`。
 
-## 下一步：Register
+## Register：不做
 
-- 正文止于 **PDF 228（书页 188）**，`Anhang` 为 PDF 229–232。
-- `Register I.`（拉丁词索引）起于 **PDF 233（书页 193）**，`Register II.` 起于 PDF 242。
-- 索引格式与正文表不同，拟另立 `register.csv`（四列 `band,head,gloss,pages`），待维护者确认后开工。
+正文止于 **PDF 228（书页 188）**，`Anhang` 为 PDF 229–232。`Register I.`（PDF 233 起）与 `Register II.`（PDF 242 起）**决定不收录**，`de.csv` 到此定稿。
+
+## 已复核的争议
+
+- `p055` 脚注首词 `exeroere`：1200 dpi 下第五个字母是闭合的 `o`，与同一脚注后文 `exercere` 的开口 `c` 对照清楚，确为印本原字（非转录误读）。
+- `p137` 脚注的 `ꝛc.` 已按维护者要求改作 `etc.`。
