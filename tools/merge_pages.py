@@ -67,6 +67,12 @@ def main():
                     problems.append(f"{path.name}:{lineno}: bad info value {v!r}")
                 if v == "check":
                     checks += 1
+            for col_name, value in (("la", la), ("de", de), ("note", note)):
+                if "\n" in value or "\t" in value:
+                    problems.append(f"{path.name}:{lineno}: {col_name} has newline/tab")
+                for tag in ("de", "la", "gr"):
+                    if value.count(f"<{tag}>") != value.count(f"</{tag}>"):
+                        problems.append(f"{path.name}:{lineno}: unbalanced <{tag}> in {col_name}")
             if toc is not None and cls and cls not in toc:
                 problems.append(f"{path.name}:{lineno}: class {cls!r} not in toc.csv")
             seen_ids.append(rid)
