@@ -6,14 +6,16 @@
 
 - 底本：[`Meissner - Lateinische Phraseologie.pdf`](../Meissner%20-%20Lateinische%20Phraseologie.pdf)，Leipzig, Teubner 1886（第五版），Google Books 扫描，254 页。
 - 正文从 **PDF 第 17 页 = 书页 1** 开始；PDF 5–16 为前置页（书名、前言、目录）。
+- 扫描件含**重复叶**（如 PDF 48/49 重复了书页 30/31，另见 107/109、158/160、180/182、181/183、219/221 一带），所以"书页 = PDF − 16"只在前面若干页成立。**书页号一律以页眉/页脚印的页码为准**，对照表见 `pagemap.csv`。
 - 版式：无框线双栏表格。左栏拉丁短语（Antiqua），右栏德文译文（Fraktur）；节标题横跨两栏；脚注在页底。
 
 ## 2. 文件布局
 
 | 路径 | 内容 | 谁维护 |
 |---|---|---|
-| `pages/pNNN.csv` | 一页一份转录结果，NNN 为 PDF 页码（三位） | 该页的作业者 |
+| `pages/pNNN.csv` | 一页一份转录结果，NNN 为 PDF 页码（三位）；重复扫描叶不建文件 | 该页的作业者 |
 | `pages/index.csv` | 溯源清单：`pdf_page,book_page,class_from,class_to,rows,checks` | 主代理，合并时生成 |
+| `pagemap.csv` | PDF 页 → 印刷书页的实测对照：`pdf_page,book_page,kind`（`kind` 记 `normal`/`duplicate`/`repeat`/`gap`） | `tools/build_pagemap.py` 生成 |
 | `de.csv` | 全表，由 `pages/*.csv` 按页序拼接、id 重排 | 主代理 |
 | `toc.csv` | 完整目录 | 目录作业者 |
 | `work/` | 渲染图、缓存、模型（.gitignore，不入库） | 作业者自用 |

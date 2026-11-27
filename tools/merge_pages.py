@@ -13,9 +13,18 @@ PAGES = ROOT / "pages"
 DE = ROOT / "de.csv"
 INDEX = PAGES / "index.csv"
 TOC = ROOT / "toc.csv"
+PAGEMAP = ROOT / "pagemap.csv"
 
 HEADER = ["id", "class", "la", "de", "note", "info"]
 INFO_VALUES = {"brace", "no-de", "xref", "page-brk", "check"}
+
+
+def load_pagemap():
+    if not PAGEMAP.exists():
+        return {}
+    with PAGEMAP.open(encoding="utf-8", newline="") as f:
+        return {int(r["pdf_page"]): (int(r["book_page"]) if r["book_page"] else None, r["kind"])
+                for r in csv.DictReader(f)}
 
 
 def load_toc_classes():
@@ -28,6 +37,7 @@ def load_toc_classes():
 
 def main():
     toc = load_toc_classes()
+    pagemap = load_pagemap()
     page_files = sorted(
         (int(m.group(1)), p)
         for p in PAGES.glob("p*.csv")
@@ -87,10 +97,13 @@ def main():
         expected = [str(i) for i in range(1, len(body) + 1)]
         if seen_ids != expected:
             problems.append(f"{path.name}: id sequence broken")
+        book_page, kind = pagemap.get(page, (page - 16, "unmapped"))
+        if kind in ("duplicate", "repeat"):
+            problems.append(f"{path.name}: page is a duplicate scan leaf of book page {book_page}")
         index_rows.append(
             [
                 str(page),
-                str(page - 16),
+                str(book_page) if book_page else "",
                 classes[0] if classes else "",
                 classes[-1] if classes else "",
                 str(len(body)),
