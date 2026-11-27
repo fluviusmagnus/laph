@@ -14,8 +14,8 @@
 | 路径 | 内容 | 谁维护 |
 |---|---|---|
 | `pages/pNNN.csv` | 一页一份转录结果，NNN 为 PDF 页码（三位）；重复扫描叶不建文件 | 该页的作业者 |
-| `pages/index.csv` | 溯源清单：`pdf_page,book_page,class_from,class_to,rows,checks` | 主代理，合并时生成 |
-| `pagemap.csv` | PDF 页 → 印刷书页的实测对照：`pdf_page,book_page,kind`（`kind` 记 `normal`/`duplicate`/`repeat`/`gap`） | `tools/build_pagemap.py` 生成 |
+| `pages/index.csv` | 溯源清单：`pdf_page,class_from,class_to,rows,checks` | 主代理，合并时生成 |
+| `pagemap.csv` | PDF 页 → 印刷书页的推算对照。**仅供参考**：扫描件含多组重扫叶、且页码偏移逐段变化（PDF 200 之后偏移已达 −40），不要把它的 `book_page` 当权威；书页号一律以页眉印刷数字为准 | `tools/build_pagemap.py` 生成 |
 | `de.csv` | 全表，由 `pages/*.csv` 按页序拼接、id 重排 | 主代理 |
 | `toc.csv` | 完整目录 | 目录作业者 |
 | `work/` | 渲染图、缓存、模型（.gitignore，不入库） | 作业者自用 |

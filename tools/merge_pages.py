@@ -135,13 +135,9 @@ def main():
         expected = [str(i) for i in range(1, len(body) + 1)]
         if seen_ids != expected:
             problems.append(f"{path.name}: id sequence broken")
-        book_page, kind = pagemap.get(page, (page - 16, "unmapped"))
-        if kind in ("duplicate", "repeat"):
-            problems.append(f"{path.name}: page is a duplicate scan leaf of book page {book_page}")
         index_rows.append(
             [
                 str(page),
-                str(book_page) if book_page else "",
                 classes[0] if classes else "",
                 classes[-1] if classes else "",
                 str(len(body)),
@@ -156,7 +152,7 @@ def main():
 
     with INDEX.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, quoting=csv.QUOTE_ALL)
-        w.writerow(["pdf_page", "book_page", "class_from", "class_to", "rows", "checks"])
+        w.writerow(["pdf_page", "class_from", "class_to", "rows", "checks"])
         w.writerows(index_rows)
 
     print(f"pages: {len(index_rows)}  rows: {len(merged)}  -> {DE.relative_to(ROOT)}")

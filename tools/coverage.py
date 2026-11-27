@@ -17,16 +17,14 @@ def main():
         for row in csv.DictReader(f):
             counts[row["class"]] = counts.get(row["class"], 0) + 1
 
-    covered_to = max((int(r["book_page"]) for r in index), default=0)
-    covered_from = min((int(r["book_page"]) for r in index), default=0)
-    print(f"transcribed book pages: {covered_from}..{covered_to}, rows: {sum(counts.values())}")
+    print(f"transcribed pages: {len(index)}, rows: {sum(counts.values())}")
 
     classes = [r["class"] for r in toc]
     missing = []
     for r in toc:
         cls, page = r["class"], int(r["page"])
         n = counts.get(cls, 0)
-        if n or page > covered_to:
+        if n:
             continue
         if cls.isdigit() and any(c.startswith(cls + ".") for c in classes):
             continue  # chapter row: entries live in its subsections
