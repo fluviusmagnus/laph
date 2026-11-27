@@ -41,6 +41,7 @@
 | p150 | 19 | `(gewöhnlich ohne sibi) oder se veste` 末词疑为 `se vestire` |
 | p198 | 4 | `ab armis discedere` 行末上标 `c`，无对应注 |
 | p229 | 13 | `ut brevi comprehendam` 处印迹，不敢判为长音符 |
+| p232 | 18 | `nec mirum …` 的 `u` 上有环形笔痕，判为污点未录音量标记 |
 
 ## 三、正文终点与 Register
 
