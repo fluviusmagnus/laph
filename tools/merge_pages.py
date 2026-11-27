@@ -1,0 +1,111 @@
+"""Merge pages/pNNN.csv into de.csv and rebuild pages/index.csv.
+
+Validates each page file against docs/FORMAT.md and reports problems instead of
+silently fixing them. Existing de.csv is overwritten.
+"""
+
+import csv
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PAGES = ROOT / "pages"
+DE = ROOT / "de.csv"
+INDEX = PAGES / "index.csv"
+TOC = ROOT / "toc.csv"
+
+HEADER = ["id", "class", "la", "de", "note", "info"]
+INFO_VALUES = {"brace", "no-de", "xref", "page-brk", "check"}
+
+
+def load_toc_classes():
+    if not TOC.exists():
+        return None
+    with TOC.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.reader(f))
+    return {r[0] for r in rows[1:] if r}
+
+
+def main():
+    toc = load_toc_classes()
+    page_files = sorted(
+        (int(m.group(1)), p)
+        for p in PAGES.glob("p*.csv")
+        if (m := re.fullmatch(r"p(\d{3})\.csv", p.name))
+    )
+    if not page_files:
+        raise SystemExit("no pages/pNNN.csv found")
+
+    problems = []
+    merged = []
+    index_rows = []
+    next_id = 1
+
+    for page, path in page_files:
+        with path.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.reader(f))
+        if not rows:
+            problems.append(f"{path.name}: empty file")
+            continue
+        if rows[0] != HEADER:
+            problems.append(f"{path.name}: header is {rows[0]}")
+        body = rows[1:]
+        seen_ids = []
+        classes = []
+        checks = 0
+        for lineno, r in enumerate(body, 2):
+            if len(r) != 6:
+                problems.append(f"{path.name}:{lineno}: {len(r)} fields")
+                continue
+            rid, cls, la, de, note, info = r
+            if not la.strip():
+                problems.append(f"{path.name}:{lineno}: empty la")
+            if "\u017f" in la + de + note:
+                problems.append(f"{path.name}:{lineno}: long s U+017F left")
+            for v in filter(None, (s.strip() for s in info.split(";"))):
+                if v not in INFO_VALUES:
+                    problems.append(f"{path.name}:{lineno}: bad info value {v!r}")
+                if v == "check":
+                    checks += 1
+            if toc is not None and cls and cls not in toc:
+                problems.append(f"{path.name}:{lineno}: class {cls!r} not in toc.csv")
+            seen_ids.append(rid)
+            if cls:
+                classes.append(cls)
+            merged.append([str(next_id), cls, la, de, note, info])
+            next_id += 1
+        expected = [str(i) for i in range(1, len(body) + 1)]
+        if seen_ids != expected:
+            problems.append(f"{path.name}: id sequence broken")
+        index_rows.append(
+            [
+                str(page),
+                str(page - 16),
+                classes[0] if classes else "",
+                classes[-1] if classes else "",
+                str(len(body)),
+                str(checks),
+            ]
+        )
+
+    with DE.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, quoting=csv.QUOTE_ALL)
+        w.writerow(HEADER)
+        w.writerows(merged)
+
+    with INDEX.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, quoting=csv.QUOTE_ALL)
+        w.writerow(["pdf_page", "book_page", "class_from", "class_to", "rows", "checks"])
+        w.writerows(index_rows)
+
+    print(f"pages: {len(index_rows)}  rows: {len(merged)}  -> {DE.relative_to(ROOT)}")
+    if problems:
+        print(f"problems: {len(problems)}")
+        for p in problems:
+            print("  -", p)
+    else:
+        print("problems: none")
+
+
+if __name__ == "__main__":
+    main()
