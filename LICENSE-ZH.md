@@ -18,7 +18,7 @@
 
 ## 其他材料
 
-底本（1886 年印本，已属公共领域）与转录数据（`de.csv`、`pages/`）仍按 CC BY-NC-SA 4.0 授权，不受本条款影响。
+底本（1886 年印本，已属公共领域）与转录数据（`de.csv`、`pages/`，以及 `toc.csv` 的 `class`、`de`、`page` 列）采用 CC BY 4.0：允许商业使用，须署名。
 
 ---
 
@@ -28,4 +28,4 @@ The Chinese translations in this repository — the `zh` and `note_zh` columns o
 
 Commercial use of these materials is not permitted without prior written permission. For licensing, contact 人間夜行 `<ich@eleutheria.tech>`.
 
-Non-commercial copying, research and sharing follow CC BY-NC-SA 4.0 as stated in the README. The source scan (public domain) and the transcription data (`de.csv`, `pages/`) remain under CC BY-NC-SA 4.0 and are not affected by these terms.
+Non-commercial copying, research and sharing follow CC BY-NC-SA 4.0. The source scan (public domain) and the transcription data (`de.csv`, `pages/`, and the `class`, `de`, `page` columns of `toc.csv`) are licensed under CC BY 4.0: commercial use is allowed with attribution.

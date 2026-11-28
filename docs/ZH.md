@@ -87,4 +87,4 @@
 
 ## 9. 许可
 
-中文译文（`zh.csv` 的 `zh`、`note_zh`，`toc.csv` 的 `zh`，`zh/`、`note/` 下的中间产物）单独授权：禁止商业使用，商业需求须先联系 人間夜行 `<ich@eleutheria.tech>`。详见仓库根目录 [`LICENSE-ZH.md`](../LICENSE-ZH.md)。转录数据仍按 CC BY-NC-SA 4.0。
+中文译文（`zh.csv` 的 `zh`、`note_zh`，`toc.csv` 的 `zh`，`zh/`、`note/` 下的中间产物）单独授权：禁止商业使用，商业需求须先联系 人間夜行 `<ich@eleutheria.tech>`。详见仓库根目录 [`LICENSE-ZH.md`](../LICENSE-ZH.md)。转录数据（`de.csv`、`pages/`、`toc.csv` 的 `class`、`de`、`page` 列）为 CC BY 4.0：允许商用，须署名。
