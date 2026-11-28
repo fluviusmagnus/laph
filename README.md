@@ -16,7 +16,7 @@ Meißners Lateinische Phraseologie digitalisiert.
 ## License
 
 - 转录数据（`de.csv`、`pages/`，以及 `toc.csv` 的 `class`、`de`、`page` 列）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，允许商业使用，须署名。
-- 中文译文（`zh.csv` 的 `zh`、`note_zh`，`toc.csv` 的 `zh` 列，`zh/`、`note/` 下的中间产物）：禁止商业使用，商业需求请联系 人間夜行 `<ich@eleutheria.tech>`，详见 [`LICENSE-ZH.md`](LICENSE-ZH.md)。
+- 中文译文（`zh.csv` 的 `zh`、`note_zh`，`toc.csv` 的 `zh` 列，`zh/`、`note/` 下的中间产物）：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，商业使用需单独授权，请联系 人間夜行 `<ich@eleutheria.tech>`。详见 [`LICENSE-ZH.md`](LICENSE-ZH.md)。
 
 ## 友情链接
 建议使用本项目的项目与我们联系将链接展示在此处，以供交流推广之用，尽管这不是必须的。但是无论何种使用，遵守以上许可协议是前提条件。
