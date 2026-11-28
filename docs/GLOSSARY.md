@@ -79,6 +79,8 @@
 | Lictor | 侍从执法吏 |
 | Fasces | 束棒 |
 | Cohorte | 步兵队 |
+| Triarier | 后备兵 |
+| hastati / principes | 保留拉丁原形 |
 | Centurie | 百人团 |
 | Tribus | 部落 |
 | Proskription | 公敌宣告 |
