@@ -19,6 +19,12 @@
 2. `p198`/`p208` 的 `vāgīna`：`i` 上横杠两叶都有，但拉丁语通常作 `vāgīna`，需确认是否印本误标。
 3. `p055` 脚注 `exeroere` 为印本误植，按保真规则照录，未改成 `exercere`。
 
+## 校对遗留
+
+- **`od.` / `ob.` 专项未做**：Mistral 全表把这处一律读成 `ob.`，tesseract 多读 `od.`；已用同页 `ab`/`ad` 字形对比确认印本作 `od.`（`d` 的顶端是左倾钩），但全表 408 处 `od.`、8 处 `ob.` 尚未逐处核过。若要彻底定案，需要把 416 处逐个裁图判形。
+- **p147 #16** `oraculum dare,· edere`：印本短横后带空格，既非断词连字符亦非复合词连字符，暂按 `dare, - edere` 原样保留，待定。
+- `p192 #1` 印本确为 `iudices reicere`（单 i），此前认为 p192 作 `reiicere` 的记录有误。
+
 ## Register：不做
 
 正文止于 **PDF 228（书页 188）**，`Anhang` 为 PDF 229–232。`Register I.`（PDF 233 起）与 `Register II.`（PDF 242 起）**决定不收录**，`de.csv` 到此定稿。
