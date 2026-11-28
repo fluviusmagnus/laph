@@ -38,6 +38,7 @@ def main() -> None:
     ap.add_argument("start", type=int, help="first PDF page (1-based)")
     ap.add_argument("end", type=int, help="last PDF page (inclusive)")
     ap.add_argument("--dpi", type=int, default=300)
+    ap.add_argument("--slices", type=int, default=N_SLICES)
     args = ap.parse_args()
 
     doc = pymupdf.open(PDF)
@@ -47,9 +48,9 @@ def main() -> None:
         im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         top, bottom = content_box(im)
         height = bottom - top
-        step = height / N_SLICES
+        step = height / args.slices
         pad = int(step * OVERLAP)
-        for i in range(N_SLICES):
+        for i in range(args.slices):
             a = max(0, int(top + i * step) - pad)
             b = min(im.height, int(top + (i + 1) * step) + pad)
             im.crop((0, a, im.width, b)).save(OUT / f"p{page_no:03d}_{i + 1}.png")
