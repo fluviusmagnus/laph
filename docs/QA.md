@@ -24,7 +24,7 @@
 
 ## 遗留
 
-1. **`od.` / `ob.` 专项未做**：Mistral 全表把这处读成 `ob.`，tesseract 与字形对比（`d` 顶端左倾钩、`b` 平顶）支持 `od.`；全表 408 处 `od.`、8 处 `ob.` 尚未逐处核过。
+1. **`od.` / `ob.` 已定案为 `od.`**：三条证据——① 8 处 `ob.` 全部出现在「X ?. Y」的 oder 位置，而 `ob.` 在德语里不缩写 oder；② 全表 408 处 `od.` 对 8 处，若印本真用 `ob.` 不会如此悬殊；③ 1600 dpi 并排比对（`work/odb_compare.png`）：p060 已确认的 `od.` 与 p194 的争议字形，第二个字母顶部都向左弯钩，与同页 `ab` 的平顶直笔不同。已全表统一为 `od.`，现存 0 处 `ob.`。
 2. **p177 #27/#28**：印本用跨栏花括号把 `Anarchie` 分给 `Gesetzlosigkeit` / `Rechtlosigkeit` 两行，现按 A 式摊入两行 `de`，是否另设 `info` 值待定。
 3. **p068 #10** `splendor(em)`：原图 r/i 难分，暂按体例取 `splendor(em)`。
 4. **p095 #4** `non. repugno`：`non` 后有贴基线小点，可能是污点，照录未标 `check`。
