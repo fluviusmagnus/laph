@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 PDF = ROOT / "Meissner - Lateinische Phraseologie.pdf"
 OUT = ROOT / "work" / "renders"
 
-N_SLICES = 4
+N_SLICES = 2
 OVERLAP = 0.06
 
 

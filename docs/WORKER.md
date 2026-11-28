@@ -8,7 +8,7 @@
 /Users/koc/programming/paddle/.venv/bin/python tools/render_pages.py 17 17
 ```
 
-会在 `work/renders/` 生成 `p017_1.png`、`p017_2.png`、`p017_3.png`：300 dpi、整页宽、上中下三片、相邻片重叠约 3 %，保证行不被切断。
+会在 `work/renders/` 生成 `p017_1.png`、`p017_2.png`：300 dpi、整页宽、上下两片（默认 2 片，相邻重叠约 6 %）。一片约 1525×1270，Fraktur 正文字形清晰可读，足够判读；**不要再切成四片**——多切一倍只会浪费读图预算。只有遇到极密排的小字（如脚注）才单独放大裁切。
 
 ## 2. 读图顺序
 
