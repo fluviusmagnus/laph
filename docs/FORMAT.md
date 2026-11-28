@@ -17,6 +17,8 @@
 | `pages/index.csv` | 溯源清单：`pdf_page,class_from,class_to,rows,checks` | 主代理，合并时生成 |
 | `pagemap.csv` | PDF 页 → 印刷书页的推算对照。**仅供参考**：扫描件含多组重扫叶、且页码偏移逐段变化（PDF 200 之后偏移已达 −40），不要把它的 `book_page` 当权威；书页号一律以页眉印刷数字为准 | `tools/build_pagemap.py` 生成 |
 | `de.csv` | 全表，由 `pages/*.csv` 按页序拼接、id 重排 | 主代理 |
+| `zh/pNNN.csv` | 一页的中文译文，列 `id,zh`，`id` 为页内序号 | 该页的翻译作业者 |
+| `zh.csv` | 中文译文全表，列 `id,zh`，`id` 与 `de.csv` 对齐；未译行不出现 | `tools/merge_zh.py` |
 | `toc.csv` | 完整目录 | 目录作业者 |
 | `work/` | 渲染图、缓存、模型（.gitignore，不入库） | 作业者自用 |
 | `tools/` | 渲染等辅助脚本 | 主代理 |
@@ -95,7 +97,7 @@ admirabilia = <gr>παράδοξα</gr>
 - 章级 `class` 用阿拉伯数字（`1`…`17`）；`Anhang` 无章号，`class` 直接写 `Anhang`。
 - a/b/c 子层（如 14.13 下的 a/b/c）写 `14.13a`，`de` 保留印本的 `a. Bewerbung. Wahl. Amt` 前缀。
 - `de` 按原书 `Übersicht des Inhalts` 录，**标点照印本**：章级并非一律带句点（目前只有 1、4、8 章词尾紧贴句点），节级一律不带；不要按"统一加句点"改写。
-- `zh` 留空，由维护者翻译。
+- `zh` 为中文标题，并列用顿号、不加句号；`de` 列仍照印本标点。
 - `page` 是该节起始书页（TOC 上印的数字）。
 
 ## 8. 编码

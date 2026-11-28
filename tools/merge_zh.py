@@ -1,0 +1,91 @@
+"""Merge zh/pNNN.csv into zh.csv using pages/index.csv for global ids.
+
+pages/index.csv is authoritative for which pages took part in the merge and how
+many rows each contributed (it already drops duplicate scan leaves), so the
+global id of page-internal row k is (sum of earlier rows) + k. Only translated
+rows are written; untranslated ids stay absent until their page is done.
+"""
+
+import csv
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PAGES = ROOT / "pages"
+ZH = ROOT / "zh"
+OUT = ROOT / "zh.csv"
+DE = ROOT / "de.csv"
+
+
+def main():
+    with (PAGES / "index.csv").open(encoding="utf-8", newline="") as f:
+        index = list(csv.DictReader(f))
+    de_ids = set()
+    with DE.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            de_ids.add(r["id"])
+
+    footnote = re.compile(r"\*+[\)）]|†[\)）]")
+
+    def clean_note_marks(zh):
+        zh = footnote.sub("", zh).replace("Anm.", "注")
+        # book-internal refs keep the Roman numeral but use a full-width comma
+        zh = re.sub(r"(见 [IVX]+), (\d+)", r"\1，\2", zh)
+        # `nicht X` in the German column is a usage warning: render it as 不用
+        zh = re.sub(r"并不是\s*(<la>)", r"不用 \1", zh)
+        zh = re.sub(r"不是\s*(<la>)", r"不用 \1", zh)
+        # stray Markdown backticks from the review pass
+        return zh.replace("`", "")
+
+    def strip_cross_column(zh, la, de):
+        """Drop the cross-column parentheses (FORMAT.md 6.8): `(` in la, `)` in de."""
+        if not (la.startswith("(") and de.endswith(")") and "(" not in de[:-1]):
+            return zh
+        if zh.startswith("（") and zh.endswith("）"):
+            return zh[1:-1]
+        if zh.endswith("）"):
+            return zh[:-1]
+        return zh
+
+    out = []
+    offset = 0
+    missing_pages = []
+    for item in index:
+        page = int(item["pdf_page"])
+        rows = int(item["rows"])
+        path = ZH / f"p{page:03d}.csv"
+        if path.exists():
+            with path.open(encoding="utf-8", newline="") as f:
+                rdr = list(csv.reader(f))
+            if rdr and rdr[0] != ["id", "zh"]:
+                raise SystemExit(f"{path.name}: bad header {rdr[0]}")
+            src = {}
+            with (PAGES / f"p{page:03d}.csv").open(encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    src[r["id"]] = (r["la"], r["de"])
+            for rid, zh in rdr[1:]:
+                gid = str(offset + int(rid))
+                if not zh.strip():
+                    continue
+                if gid not in de_ids:
+                    raise SystemExit(f"{path.name}: id {rid} -> global {gid} missing in de.csv")
+                la, de = src.get(rid, ("", ""))
+                zh = clean_note_marks(strip_cross_column(zh, la, de))
+                out.append([gid, zh])
+        else:
+            missing_pages.append(page)
+        offset += rows
+
+    with OUT.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, quoting=csv.QUOTE_ALL, lineterminator="\n")
+        w.writerow(["id", "zh"])
+        w.writerows(out)
+
+    total = len(de_ids)
+    print(f"zh.csv: {len(out)}/{total} rows ({len(out)/total:.1%})")
+    if missing_pages:
+        print(f"pages without zh: {len(missing_pages)}")
+
+
+if __name__ == "__main__":
+    main()
