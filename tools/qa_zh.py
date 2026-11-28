@@ -89,6 +89,24 @@ def main():
     translatable = sum(
         1 for r in de.values() if "no-de" not in r["info"] and "xref" not in r["info"]
     )
+    with (ROOT / "zh.csv").open(encoding="utf-8", newline="") as f:
+        zc = {r["id"]: r for r in csv.DictReader(f)}
+    for gid, d in de.items():
+        if not d["note"].strip():
+            continue
+        note = zc.get(gid, {}).get("note_zh", "").strip()
+        if not note:
+            problems.append(f"note_zh missing for id {gid}")
+            continue
+        m = re.match(r"(\*+\))", d["note"])
+        if m and not note.startswith(m.group(1)):
+            problems.append(f"id {gid}: note prefix {m.group(1)} lost")
+        for tag in TAGS:
+            if note.count(f"<{tag}>") != note.count(f"</{tag}>"):
+                problems.append(f"id {gid}: note unbalanced <{tag}>")
+        if re.search(r"[\u4e00-\u9fff][,;:?!]", note):
+            problems.append(f"id {gid}: note half-width punctuation")
+
     print(f"translated: {len(seen)}/{translatable} ({len(seen)/translatable:.1%})")
     gaps = [(c, t, n) for c, (t, n) in sorted(by_class.items()) if t < n]
     if gaps:

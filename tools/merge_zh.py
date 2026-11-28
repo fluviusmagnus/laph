@@ -15,9 +15,23 @@ PAGES = ROOT / "pages"
 ZH = ROOT / "zh"
 OUT = ROOT / "zh.csv"
 DE = ROOT / "de.csv"
+NOTE = ROOT / "note"
+
+
+def load_notes():
+    """note/part*.csv then note/fix*.csv (fix wins), keyed by global id."""
+    rows = {}
+    for pattern in ("part*.csv", "fix*.csv"):
+        for p in sorted(NOTE.glob(pattern)):
+            with p.open(encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    if r.get("note_zh", "").strip():
+                        rows[r["id"]] = re.sub(r"\s+", " ", r["note_zh"]).strip()
+    return rows
 
 
 def main():
+    notes = load_notes()
     with (PAGES / "index.csv").open(encoding="utf-8", newline="") as f:
         index = list(csv.DictReader(f))
     de_ids = set()
@@ -66,23 +80,27 @@ def main():
             for rid, zh in rdr[1:]:
                 gid = str(offset + int(rid))
                 if not zh.strip():
+                    note = notes.get(gid, "")
+                    if note:
+                        out.append([gid, "", note])
                     continue
                 if gid not in de_ids:
                     raise SystemExit(f"{path.name}: id {rid} -> global {gid} missing in de.csv")
                 la, de = src.get(rid, ("", ""))
                 zh = clean_note_marks(strip_cross_column(zh, la, de))
-                out.append([gid, zh])
+                out.append([gid, zh, notes.get(gid, "")])
         else:
             missing_pages.append(page)
         offset += rows
 
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, quoting=csv.QUOTE_ALL, lineterminator="\n")
-        w.writerow(["id", "zh"])
+        w.writerow(["id", "zh", "note_zh"])
         w.writerows(out)
 
     total = len(de_ids)
-    print(f"zh.csv: {len(out)}/{total} rows ({len(out)/total:.1%})")
+    filled = sum(1 for r in out if r[2])
+    print(f"zh.csv: {len(out)}/{total} rows ({len(out)/total:.1%}); note_zh: {filled}")
     if missing_pages:
         print(f"pages without zh: {len(missing_pages)}")
 

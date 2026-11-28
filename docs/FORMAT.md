@@ -18,7 +18,7 @@
 | `pagemap.csv` | PDF 页 → 印刷书页的推算对照。**仅供参考**：扫描件含多组重扫叶、且页码偏移逐段变化（PDF 200 之后偏移已达 −40），不要把它的 `book_page` 当权威；书页号一律以页眉印刷数字为准 | `tools/build_pagemap.py` 生成 |
 | `de.csv` | 全表，由 `pages/*.csv` 按页序拼接、id 重排 | 主代理 |
 | `zh/pNNN.csv` | 一页的中文译文，列 `id,zh`，`id` 为页内序号 | 该页的翻译作业者 |
-| `zh.csv` | 中文译文全表，列 `id,zh`，`id` 与 `de.csv` 对齐；未译行不出现 | `tools/merge_zh.py` |
+| `zh.csv` | 中文译文全表，列 `id,zh,note_zh`，`id` 与 `de.csv` 对齐 | `tools/merge_zh.py` |
 | `toc.csv` | 完整目录 | 目录作业者 |
 | `work/` | 渲染图、缓存、模型（.gitignore，不入库） | 作业者自用 |
 | `tools/` | 渲染等辅助脚本 | 主代理 |

@@ -78,7 +78,7 @@
 
 ## 8. 脚注（note）
 
-- `de.csv` 的 `note` 列是原书脚注原文，258 条带 `*)`、`**)`、`***)` 前缀。中文译文放 `note/pNNN.csv`（列 `id,note_zh`），合并为 `note.csv`（列 `id,note_zh`），`id` 与 `de.csv` 对齐。
+- `de.csv` 的 `note` 列是原书脚注原文，258 条带 `*)`、`**)`、`***)` 前缀。中文译文放 `note/partN.csv` / `note/fixN.csv`（列 `id,note_zh`），由 `merge_zh.py` 并入 `zh.csv` 的 `note_zh` 列，不单独成表。
 - 只译德文；`<la>`/`<gr>` 内容原样保留、标签成对，拉丁引文不译。
 - 前缀标记（`*)` 等）照抄在句首，与 `la` 列的标记一一对应。
 - 现代书面汉语；原文的 „…“ 写作“…”；`Anm.` 作「注」。
