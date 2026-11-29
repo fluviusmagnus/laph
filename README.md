@@ -13,7 +13,7 @@ Meißners Lateinische Phraseologie digitalisiert.
 
 ### GitHub Pages
 
-在仓库 **Settings → Pages** 将发布来源设为 **GitHub Actions**，然后在 **Actions → Publish LaPh to GitHub Pages** 选择 `main` 并点击 **Run workflow**。以后更新网页或三份 CSV 后，重新运行同一个工作流即可。
+首次使用时，在仓库 **Settings → Pages** 将发布来源设为 **GitHub Actions**。之后每次推送到 `main` 都会自动发布一次。同一次推送包含多个提交时，工作流只发布推送后的最新版本。也可以在 **Actions → Publish LaPh to GitHub Pages** 手动运行。
 
 [项目站点](https://fluviusmagnus.github.io/laph/) 会跳转到阅读页。工作流只发布网页、三份 CSV 和许可文件，并根据 Pages 实际站点地址生成 canonical 和 `og:url`。[发布工作流](.github/workflows/pages.yml)
 
