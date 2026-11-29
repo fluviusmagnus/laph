@@ -13,7 +13,9 @@ Meißners Lateinische Phraseologie digitalisiert.
 
 ### GitHub Pages
 
-在仓库 **Settings → Pages** 选择 **Deploy from a branch**，将 `main` 分支的 `/(root)` 设为发布来源。使用默认项目域名时，从 [LaPh 阅读页](https://fluviusmagnus.github.io/laph/web/) 进入。阅读页通过相对路径读取上一层目录的三份 CSV。
+在仓库 **Settings → Pages** 将发布来源设为 **GitHub Actions**，然后在 **Actions → Publish LaPh to GitHub Pages** 选择 `main` 并点击 **Run workflow**。以后更新网页或三份 CSV 后，重新运行同一个工作流即可。
+
+[项目站点](https://fluviusmagnus.github.io/laph/) 会跳转到阅读页。工作流只发布网页、三份 CSV 和许可文件，并根据 Pages 实际站点地址生成 canonical 和 `og:url`。[发布工作流](.github/workflows/pages.yml)
 
 网页用无衬线体显示德语。语言排版以 CSV 的语言标签为准，并在显示拉丁语栏时补识别 `od.`、`oder`、`bloß` 等常见的德语编者用语。
 

@@ -1,0 +1,55 @@
+name: Publish LaPh to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Prepare the static site
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir -p _site/web
+          cp web/index.html web/reader.css web/reader.js _site/web/
+          cp de.csv zh.csv toc.csv LICENSE-ZH.md _site/
+          python3 - <<'PY'
+          from html import escape
+          import os
+          from pathlib import Path
+
+          url = escape(os.environ['PAGES_BASE_URL'].rstrip('/') + '/web/', quote=True)
+          reader = Path('_site/web/index.html')
+          html = reader.read_text(encoding='utf-8')
+          metadata = f'  <link rel="canonical" href="{url}">\n  <meta property="og:url" content="{url}">\n'
+          reader.write_text(html.replace('</head>', metadata + '</head>', 1), encoding='utf-8')
+          Path('_site/index.html').write_text(
+              '<!doctype html>\n<html lang="zh-Hans">\n<head>\n'
+              '<meta charset="utf-8">\n<title>LaPh · 拉丁语短语手册</title>\n'
+              '<meta http-equiv="refresh" content="0; url=web/">\n'
+              f'<link rel="canonical" href="{url}">\n'
+              '</head>\n<body><a href="web/">打开 LaPh 阅读页</a></body>\n</html>\n',
+              encoding='utf-8',
+          )
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
