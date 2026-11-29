@@ -3,6 +3,22 @@ Meißners Lateinische Phraseologie digitalisiert.
 
 使用底本为 Leipzig 1886 版，目前已属公共领域。
 
+## 三语对照网页
+
+在仓库根目录运行 `python3 -m http.server --bind 127.0.0.1 8000`，然后打开 [LaPh 阅读页](http://127.0.0.1:8000/web/)。网页支持按章节浏览拉丁语、中文、德语对照，搜索全书三语正文并高亮命中，展开双语脚注，并通过条目编号定位和分享。
+
+静态托管时，将 `web/` 与 `de.csv`、`zh.csv`、`toc.csv`、`LICENSE-ZH.md` 一起放在站点同一目录下，从 `web/` 路径进入。网页直接读取三份 CSV，无需构建。
+
+`web/index.html` 内含可直接抓取的书目介绍、页面描述、Open Graph 和结构化数据。
+
+### GitHub Pages
+
+在仓库 **Settings → Pages** 选择 **Deploy from a branch**，将 `main` 分支的 `/(root)` 设为发布来源。使用默认项目域名时，从 [LaPh 阅读页](https://fluviusmagnus.github.io/laph/web/) 进入。阅读页通过相对路径读取上一层目录的三份 CSV。
+
+网页用无衬线体显示德语。语言排版以 CSV 的语言标签为准，并在显示拉丁语栏时补识别 `od.`、`oder`、`bloß` 等常见的德语编者用语。
+
+更新网页时，同步修改 `web/index.html` 页脚 `<time>` 的日期和 `datetime` 属性。页脚所列日期为网页更新日期。
+
 ## 格式说明
 
 数据格式见 [`docs/FORMAT.md`](docs/FORMAT.md)，转录流程见 [`docs/WORKER.md`](docs/WORKER.md)。

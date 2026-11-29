@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaPh · 拉丁语短语手册｜拉丁语、中文、德语对照</title>
+  <meta name="description" content="LaPh 是 Meißner《拉丁语短语手册》（Lateinische Phraseologie，1886 年第五版）的数字阅读版。按原书主题浏览 4,700 条拉丁语短语，对照中文和德文释义，搜索全书三语正文并查看双语脚注。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LaPh">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="LaPh · 拉丁语短语手册｜拉丁语、中文、德语对照">
+  <meta property="og:description" content="Meißner《拉丁语短语手册》1886 年第五版的数字阅读版。按主题翻阅 4,700 条短语，对照中文和德文释义，搜索全书并查看双语脚注。">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "LaPh · 拉丁语短语手册",
+      "description": "按主题浏览并搜索拉丁语短语，与中文及德文释义对照阅读。",
+      "inLanguage": "zh-Hans",
+      "isBasedOn": {
+        "@type": "Book",
+        "name": "Lateinische Phraseologie",
+        "author": { "@type": "Person", "name": "Meißner" },
+        "publisher": { "@type": "Organization", "name": "B. G. Teubner" },
+        "bookEdition": "5",
+        "datePublished": "1886",
+        "inLanguage": ["la", "de"]
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="reader.css">
+  <script type="module" src="reader.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reading">跳到阅读区</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="./">
+        <span class="wordmark" lang="la">LaPh</span>
+        <span class="brand-title">拉丁语短语手册</span>
+      </a>
+      <form id="search" role="search">
+        <label class="visually-hidden" for="query">在全书搜索拉丁语、中文或德语</label>
+        <input id="query" type="search" placeholder="拉丁语、中文或德语" required disabled>
+        <button type="submit" disabled>搜全书</button>
+      </form>
+      <button id="toc-toggle" class="toc-toggle" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav aria-labelledby="toc-title">
+        <h2 id="toc-title">全书目录</h2>
+        <div id="toc"></div>
+      </nav>
+    </aside>
+    <main id="reading" class="reading" tabindex="-1">
+      <p id="search-status" class="visually-hidden" role="status"></p>
+      <div id="view">
+        <h1>Meißner 拉丁语短语手册</h1>
+        <p class="message" role="status">正在读取短语和目录…</p>
+        <noscript><p>请启用 JavaScript 以浏览和搜索三语短语。</p></noscript>
+      </div>
+      <section class="introduction" aria-labelledby="about">
+        <h2 id="about">关于 LaPh 拉丁语短语手册</h2>
+        <p>LaPh 是 Meißner 所编《拉丁语短语手册》（<cite lang="de">Lateinische Phraseologie</cite>）的数字阅读版，底本为 1886 年莱比锡 Teubner 出版的第五版。全书共收录 4,700 条，按原书的十七章和附录编排，主题涵盖世界与自然、空间与时间、学术与艺术、宗教、国家、战争及海上事务。可以循主题查阅常用搭配、表达方式和用法例句。</p>
+        <p>每条按拉丁语、中文、德语的顺序展示。拉丁语原文和德文释义转录自印本，保留书中的拼写、缩写和音量符号。中文释义以德文为依据，便于对照印本如何解释拉丁语。带脚注的条目可展开查看中文脚注和原注。</p>
+        <p>打开「目录」可按章、节浏览，节标题旁标有原书起始页。通过「搜全书」可在三个语言栏中查找关键词，拉丁语不输入音量符号也能匹配。点击条目编号可取得方便回看和分享的链接。</p>
+      </section>
+      <footer class="colophon">
+        <p>Meißner, <cite lang="de">Lateinische Phraseologie</cite> · 莱比锡，1886 年第五版</p>
+        <p>网页最后更新于 <time datetime="2026-11-29">2026 年 11 月 29 日</time></p>
+        <p>本页供学习参考，转录和译文可能有误，项目不保证内容的准确性。<a href="https://github.com/fluviusmagnus/laph/issues">报告错误或提出修改建议（GitHub Issues）</a></p>
+        <p>转录 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="footer-separator"> · </span>中译 © 人間夜行 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="../LICENSE-ZH.md">许可说明</a></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
