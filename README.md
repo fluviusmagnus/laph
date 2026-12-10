@@ -31,6 +31,10 @@ Meißners Lateinische Phraseologie digitalisiert.
 - `pages/`：按页转录的中间结果，`de.csv` 由它合并生成。
 - `zh/`：按页翻译的中间结果，`zh.csv` 由它合并生成。
 
+## 致谢
+
+感谢李小林为改进中文释义提出的建议。
+
 ## License
 
 - 转录数据（`de.csv`、`pages/`，以及 `toc.csv` 的 `class`、`de`、`page` 列）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，允许商业使用，须署名。
