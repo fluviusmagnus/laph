@@ -18,6 +18,7 @@
 | `pagemap.csv` | PDF 页 → 印刷书页的推算对照。**仅供参考**：扫描件含多组重扫叶、且页码偏移逐段变化（PDF 200 之后偏移已达 −40），不要把它的 `book_page` 当权威；书页号一律以页眉印刷数字为准 | `tools/build_pagemap.py` 生成 |
 | `de.csv` | 全表，由 `pages/*.csv` 按页序拼接、id 重排 | 主代理 |
 | `zh/pNNN.csv` | 一页的中文译文，列 `id,zh`，`id` 为页内序号 | 该页的翻译作业者 |
+| `zh/brace.csv` | `brace` 组中带单条括注的完整中文释义，列 `id,zh`，`id` 为全局序号 | 中文译文维护者 |
 | `zh.csv` | 中文译文全表，列 `id,zh,note_zh`，`id` 与 `de.csv` 对齐 | `tools/merge_zh.py` |
 | `toc.csv` | 完整目录 | 目录作业者 |
 | `work/` | 渲染图、缓存、模型（.gitignore，不入库） | 作业者自用 |
@@ -60,7 +61,7 @@
 5. 希腊文用 Unicode 并保留原重音：`παράδοξα`、`ροπή`。
 6. 页眉、页脚、页码、书名页眉（`Meißner, lat. Phraseologie.`）、校对标记（`*)` 之外的杂点）不进正文。
 6a. 常见缩写表（照印本，不展开）：`od.`（oder）、`ob.`（oder）、`u.`（und）、`Ggs.`（Gegensatz，Fraktur 排作 `Ggſ.`，长 s 归 `s`）、`sprichw.`（sprichwörtlich）、`Anm.`（Anmerkung）、`c. Inf.`/`c. Gen.`（cum Infinitivo/Genitivo）。
-7. 脚注正文进 `note` 列，不进 `la`/`de`；`la` 里只保留脚注**标记**本身（如 `cordi*)`）。
+7. 脚注正文进 `note` 列。脚注标记留在印本所在的 `la` 或 `de` 列（如 `cordi*)`）。
 8. 不做任何"顺手修复"：宁可留 `check`，也不猜。
 
 ## 5. 语言标记
@@ -108,6 +109,6 @@ admirabilia = <gr>παράδοξα</gr>
 
 ## 9. 合并与校验
 
-合并时检查：每行列数 = 6；`id` 连续；`class` 在 `toc.csv` 中存在；`la` 非空；`info` 值在词表内；`note` 中 `*)` 类标记与 `la` 中的标记对应。
+合并时检查：每行列数 = 6；`id` 连续；`class` 在 `toc.csv` 中存在；`la` 非空；`info` 值在词表内；`note` 中 `*)` 类标记与 `la` 或 `de` 中的标记对应。
 
 `class` 的合法值集合以 `toc.csv` 为准，作业者应核对：本页用到的每个 `class` 都必须能在 `toc.csv` 里找到（`Anhang`、`14.13a` 这类写法同理）。

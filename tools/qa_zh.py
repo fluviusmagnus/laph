@@ -5,11 +5,32 @@ import pathlib
 import re
 import sys
 
+if __package__:
+    from .merge_zh import load_brace_translations
+else:
+    from merge_zh import load_brace_translations
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGES = ROOT / "pages"
 ZH = ROOT / "zh"
 DE = ROOT / "de.csv"
 TAGS = ("la", "gr", "de")
+
+
+def translation_problems(zh):
+    if "\t" in zh or "\n" in zh:
+        yield "has tab/newline"
+    if "\u017f" in zh:
+        yield "keeps long s"
+    for tag in TAGS:
+        if zh.count(f"<{tag}>") != zh.count(f"</{tag}>"):
+            yield f"unbalanced <{tag}>"
+    if re.search(r"</?[a-z]{2,}>", zh) and not re.search(r"</?(la|gr|de)>", zh):
+        yield "illegal tag"
+    plain = re.sub(r"<[a-z]{2}>.*?</[a-z]{2}>", "", zh)
+    latin = sum(1 for ch in plain if ch.isascii() and ch.isalpha())
+    if plain and latin / len(plain) > 0.4:
+        yield f"looks untranslated: {zh[:40]!r}"
 
 
 def main():
@@ -21,7 +42,12 @@ def main():
             de[r["id"]] = r
 
     problems = []
+    try:
+        brace_translations = load_brace_translations(ZH)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
     seen = {}  # global id -> zh
+    translated = 0
     by_class = {}  # class -> [translated, total]
     for r in de.values():
         c = r["class"]
@@ -59,21 +85,11 @@ def main():
                     if d["de"].strip():
                         problems.append(f"{path.name}: id {rid} empty zh (de is not empty)")
                     continue
-                if "\t" in zh or "\n" in zh:
-                    problems.append(f"{path.name}: id {rid} has tab/newline")
-                if "\u017f" in zh:
-                    problems.append(f"{path.name}: id {rid} keeps long s")
-                for tag in TAGS:
-                    if zh.count(f"<{tag}>") != zh.count(f"</{tag}>"):
-                        problems.append(f"{path.name}: id {rid} unbalanced <{tag}>")
-                if re.search(r"</?[a-z]{2,}>", zh) and not re.search(r"</?(la|gr|de)>", zh):
-                    problems.append(f"{path.name}: id {rid} illegal tag")
-                plain = re.sub(r"<[a-z]{2}>.*?</[a-z]{2}>", "", zh)
-                latin = sum(1 for ch in plain if ch.isascii() and ch.isalpha())
-                if len(plain) and latin / len(plain) > 0.4:
-                    problems.append(f"{path.name}: id {rid} looks untranslated: {zh[:40]!r}")
                 seen[gid] = zh
-                by_class[d["class"]][0] += 1
+                problems.extend(f"{path.name}: id {rid} {issue}" for issue in translation_problems(zh))
+                if "no-de" not in d["info"] and "xref" not in d["info"]:
+                    translated += 1
+                    by_class[d["class"]][0] += 1
         offset += rows
 
     # brace groups: identical German must yield identical Chinese
@@ -91,6 +107,12 @@ def main():
     )
     with (ROOT / "zh.csv").open(encoding="utf-8", newline="") as f:
         zc = {r["id"]: r for r in csv.DictReader(f)}
+    for gid, zh in brace_translations.items():
+        problems.extend(f"brace.csv: id {gid} {issue}" for issue in translation_problems(zh))
+        if "brace" not in de.get(gid, {}).get("info", "").split(";") or gid not in seen:
+            problems.append(f"brace.csv: id {gid} has no shared brace translation")
+        if zc.get(gid, {}).get("zh") != zh:
+            problems.append(f"brace.csv: id {gid} differs from zh.csv")
     for gid, d in de.items():
         if not d["note"].strip():
             continue
@@ -107,7 +129,7 @@ def main():
         if re.search(r"[\u4e00-\u9fff][,;:?!]", note):
             problems.append(f"id {gid}: note half-width punctuation")
 
-    print(f"translated: {len(seen)}/{translatable} ({len(seen)/translatable:.1%})")
+    print(f"translated: {translated}/{translatable} ({translated/translatable:.1%})")
     gaps = [(c, t, n) for c, (t, n) in sorted(by_class.items()) if t < n]
     if gaps:
         print("chapters with gaps (class, done/total):")

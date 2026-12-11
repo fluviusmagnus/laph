@@ -18,6 +18,25 @@ DE = ROOT / "de.csv"
 NOTE = ROOT / "note"
 
 
+def load_brace_translations(directory):
+    path = directory / "brace.csv"
+    if not path.exists():
+        return {}
+    translations = {}
+    with path.open(encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file)
+        if reader.fieldnames != ["id", "zh"]:
+            raise ValueError(f"{path.name}: expected id,zh header")
+        for row in reader:
+            gid, zh = row["id"], row["zh"]
+            if None in row or not gid or not gid.isdecimal() or not zh or not zh.strip():
+                raise ValueError(f"{path.name}:{reader.line_num}: invalid translation")
+            if gid in translations:
+                raise ValueError(f"{path.name}:{reader.line_num}: duplicate id {gid}")
+            translations[gid] = zh
+    return translations
+
+
 def load_notes():
     """note/part*.csv then note/fix*.csv (fix wins), keyed by global id."""
     rows = {}
@@ -32,12 +51,19 @@ def load_notes():
 
 def main():
     notes = load_notes()
+    try:
+        brace_translations = load_brace_translations(ZH)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
     with (PAGES / "index.csv").open(encoding="utf-8", newline="") as f:
         index = list(csv.DictReader(f))
-    de_ids = set()
+    de_info = {}
     with DE.open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
-            de_ids.add(r["id"])
+            de_info[r["id"]] = r["info"].split(";")
+    for gid in brace_translations:
+        if "brace" not in de_info.get(gid, ()):
+            raise SystemExit(f"brace.csv: id {gid} is not a brace entry")
 
     footnote = re.compile(r"\*+[\)）]|†[\)）]")
 
@@ -84,21 +110,24 @@ def main():
                     if note:
                         out.append([gid, "", note])
                     continue
-                if gid not in de_ids:
+                if gid not in de_info:
                     raise SystemExit(f"{path.name}: id {rid} -> global {gid} missing in de.csv")
                 la, de = src.get(rid, ("", ""))
+                zh = brace_translations.pop(gid, zh)
                 zh = clean_note_marks(strip_cross_column(zh, la, de))
                 out.append([gid, zh, notes.get(gid, "")])
         else:
             missing_pages.append(page)
         offset += rows
 
+    if brace_translations:
+        raise SystemExit(f"brace.csv: ids without a shared translation: {', '.join(brace_translations)}")
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, quoting=csv.QUOTE_ALL, lineterminator="\n")
         w.writerow(["id", "zh", "note_zh"])
         w.writerows(out)
 
-    total = len(de_ids)
+    total = len(de_info)
     filled = sum(1 for r in out if r[2])
     print(f"zh.csv: {len(out)}/{total} rows ({len(out)/total:.1%}); note_zh: {filled}")
     if missing_pages:

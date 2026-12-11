@@ -29,7 +29,7 @@ Meißners Lateinische Phraseologie digitalisiert.
 - `zh.csv`：`id,zh,note_zh`，`de` 与 `note` 两列的中文译文，与 `de.csv` 的 `id` 对齐。
 - `toc.csv`：`class,de,zh,page`，完整章节表（`zh` 已译）。
 - `pages/`：按页转录的中间结果，`de.csv` 由它合并生成。
-- `zh/`：按页翻译的中间结果，`zh.csv` 由它合并生成。
+- `zh/`：按页译文，另含 `brace.csv` 记录花括号组内带单条括注的释义。合并时一并读取 `note/`，生成 `zh.csv`。
 
 ## 致谢
 
